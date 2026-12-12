@@ -136,9 +136,15 @@
         draw();
       }
 
-      controls.forEach((input) => input.addEventListener("input", () => {
+      function updateControls() {
+        $("speed-value").textContent = `${controls[0].value} m/s`;
+        $("angle-value").textContent = `${controls[1].value}°`;
+        $("gravity-value").textContent = `${Number(controls[2].value).toFixed(1)} m/s²`;
+        $("height-value").textContent = `${controls[3].value} m`;
         elapsed = 0; playing = false; $("play").textContent = "Uruchom"; draw();
-      }));
+      }
+
+      controls.forEach((input) => input.addEventListener("input", updateControls));
       $("play").addEventListener("click", () => {
         if (elapsed >= model().flight) elapsed = 0;
         playing = !playing;
@@ -161,7 +167,7 @@
       }
       window.addEventListener("resize", resize);
       window.addEventListener("pagehide", () => cancelAnimationFrame(frame), { once: true });
-      resize(); previous = performance.now(); frame = requestAnimationFrame(animate);
+      updateControls(); resize(); previous = performance.now(); frame = requestAnimationFrame(animate);
     })();
   </script>
 </body>
